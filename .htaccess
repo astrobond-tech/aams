@@ -1,0 +1,23 @@
+# Local XAMPP (subfolder: /AAMS_Phase1)
+# On live server: replace this file with .htaccess.production
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /AAMS_Phase1
+
+    RewriteRule ^(?:app|config|database|routes)(?:/|$) - [F,L]
+
+    RewriteCond %{REQUEST_FILENAME} -f [OR]
+    RewriteCond %{REQUEST_FILENAME} -d
+    RewriteRule ^ - [L]
+
+    RewriteRule ^ index.php [L,QSA]
+</IfModule>
+
+DirectoryIndex index.php
+
+<IfModule mod_negotiation.c>
+    Options -MultiViews
+</IfModule>
+
+Options -Indexes +FollowSymLinks

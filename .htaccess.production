@@ -1,0 +1,26 @@
+# Upload this file to your live server as ".htaccess"
+# (same folder as index.php — usually public_html)
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /
+
+    # Block direct access to application code.
+    RewriteRule ^(?:app|config|database|routes)(?:/|$) - [F,L]
+
+    # Serve real files and folders (CSS, JS, uploads under public/, etc.).
+    RewriteCond %{REQUEST_FILENAME} -f [OR]
+    RewriteCond %{REQUEST_FILENAME} -d
+    RewriteRule ^ - [L]
+
+    # Route everything else to the front controller.
+    RewriteRule ^ index.php [L,QSA]
+</IfModule>
+
+DirectoryIndex index.php
+
+<IfModule mod_negotiation.c>
+    Options -MultiViews
+</IfModule>
+
+Options -Indexes +FollowSymLinks

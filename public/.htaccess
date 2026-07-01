@@ -1,0 +1,21 @@
+# Local: used when accessing /AAMS_Phase1/public/ directly
+# On live server (docroot = public/): use .htaccess.production instead
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /AAMS_Phase1/public/
+
+    RewriteCond %{REQUEST_FILENAME} -f [OR]
+    RewriteCond %{REQUEST_FILENAME} -d
+    RewriteRule ^ - [L]
+
+    RewriteRule ^ index.php [L,QSA]
+</IfModule>
+
+DirectoryIndex index.php
+
+<IfModule mod_negotiation.c>
+    Options -MultiViews
+</IfModule>
+
+Options -Indexes +FollowSymLinks
